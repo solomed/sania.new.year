@@ -123,8 +123,68 @@
       line-height: 1.65;
     }
 
-    /* Inputs & Textareas */
-    input[type="text"],
+    /* Subtle Volume Notice on Lock Screen */
+    .volume-notice {
+      display: inline-block;
+      font-size: 13px;
+      color: #ffd6e0;
+      background: rgba(255, 117, 143, 0.12);
+      border: 1px solid rgba(255, 117, 143, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 0 14px rgba(255, 117, 143, 0.18);
+    }
+
+    /* Password Input Wrapper with Show/Hide Toggle */
+    .pass-wrap {
+      position: relative;
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .pass-wrap input[type="password"],
+    .pass-wrap input[type="text"] {
+      width: 100%;
+      padding: 14px 48px 14px 16px;
+      font-size: 15px;
+      font-family: 'Poppins', sans-serif;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      text-align: center;
+      margin-bottom: 0;
+      transition: all 0.25s ease;
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #e2e8f0;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 6px;
+      line-height: 1;
+      border-radius: 8px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .toggle-pass:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .toggle-pass:active {
+      transform: translateY(-50%) scale(0.9);
+    }
+
+    /* General Inputs & Textareas */
     textarea {
       width: 100%;
       padding: 14px 16px;
@@ -135,28 +195,20 @@
       outline: none;
       background: rgba(255, 255, 255, 0.06);
       color: #ffffff;
-      transition: all 0.25s ease;
-    }
-
-    input[type="text"] {
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    textarea {
       min-height: 112px;
       resize: vertical;
       text-align: left;
       line-height: 1.55;
       margin-bottom: 16px;
+      transition: all 0.25s ease;
     }
 
-    input[type="text"]::placeholder,
+    .pass-wrap input::placeholder,
     textarea::placeholder {
       color: rgba(208, 213, 221, 0.6);
     }
 
-    input[type="text"]:focus,
+    .pass-wrap input:focus,
     textarea:focus {
       border-color: var(--pink);
       background: rgba(255, 255, 255, 0.11);
@@ -480,24 +532,11 @@
         font-size: 14.5px;
       }
     }
-
-    /* Subtle Volume Notice on Lock Screen */
-    .volume-notice {
-      display: inline-block;
-      font-size: 13px;
-      color: #ffd6e0;
-      background: rgba(255, 117, 143, 0.12);
-      border: 1px solid rgba(255, 117, 143, 0.28);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-      letter-spacing: 0.2px;
-    }
   </style>
 </head>
 <body>
 
-  <!-- Optional Background Music -->
+  <!-- Background Music (Strictly plays only after unlocking with 'sarah') -->
   <audio id="bgMusic" loop preload="auto">
     <source src="song.mp3" type="audio/mpeg" />
   </audio>
@@ -510,7 +549,24 @@
     <h1>For Someone Special</h1>
     <p style="margin-bottom: 12px;">Enter the password to unlock your surprise.</p>
     <div class="volume-notice">Increase the volume please 🔊</div>
-    <input type="text" id="passInput" placeholder="Password..." autocomplete="off" onkeydown="if(event.key==='Enter') checkPassword();" />
+
+    <div class="pass-wrap">
+      <input
+        type="password"
+        id="passInput"
+        placeholder="Password..."
+        autocomplete="off"
+        onkeydown="if(event.key==='Enter') checkPassword();"
+      />
+      <button
+        type="button"
+        id="togglePass"
+        class="toggle-pass"
+        aria-label="Toggle password visibility"
+        onclick="togglePassword()"
+      >👁️</button>
+    </div>
+
     <button class="btn btn-pink" type="button" style="width: 100%;" onclick="checkPassword()">Unlock Present</button>
     <p id="errorMsg" class="error-msg">Wrong password! Try again 💕</p>
   </section>
@@ -522,7 +578,15 @@
     </svg>
     <h1>Welcome, Sania!</h1>
     <p>Tap the gift to open your 2026 Year Appreciation page</p>
-    <svg class="gift-box-icon" viewBox="0 0 24 24" role="button" tabindex="0" aria-label="Open gift" onclick="openGift()" onkeydown="if(event.key==='Enter' || event.key===' ') openGift();">
+    <svg
+      class="gift-box-icon"
+      viewBox="0 0 24 24"
+      role="button"
+      tabindex="0"
+      aria-label="Open gift"
+      onclick="openGift()"
+      onkeydown="if(event.key==='Enter' || event.key===' ') openGift();"
+    >
       <path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83l1.41 1.41L12 8.66l3.59 3.58L17 10.83 14.92 8H20v6z" />
     </svg>
   </section>
@@ -659,6 +723,18 @@
       if (target) {
         target.classList.add("active");
         window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function togglePassword() {
+      const input = document.getElementById("passInput");
+      const btn = document.getElementById("togglePass");
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "🙈";
+      } else {
+        input.type = "password";
+        btn.textContent = "👁️";
       }
     }
 
